@@ -41,3 +41,4 @@ Cross-platform or for Linux only.
 - [A modern Chromium-based lister plugin for Total Commander and Double Commander](https://github.com/rg-software/wlx-edge-viewer)<br>
 - [A universal document lister plugin for Total Commander and Double Commander](https://github.com/rg-software/wlx-multidoc-viewer)<br>
 - [Custom S3 endpoint connection for TotalCommander/DoubleCommander x64](https://github.com/romanov/wfx-s3-go)<br>
+- [Interactive 3D STEP and STL viewer WLX plugin for Double Commander (Linux, GTK2/GTK3)](https://github.com/kothf/STEP_STL_DBCMD)<br>
