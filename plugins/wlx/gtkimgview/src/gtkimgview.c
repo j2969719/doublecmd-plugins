@@ -22,6 +22,7 @@ const gchar *gAnims[] =
 {
 	"image/gif",
 	"application/x-navi-animation",
+	"image/webp",
 	NULL
 };
 
