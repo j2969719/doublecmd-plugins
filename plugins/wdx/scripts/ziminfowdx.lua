@@ -59,7 +59,7 @@ local month2 = {
 local filename = ''
 
 function ContentGetSupportedField(FieldIndex)
-  if fields[FieldIndex + 1][1] ~= nil then
+  if fields[FieldIndex + 1] ~= nil then
     return fields[FieldIndex + 1][1], "", fields[FieldIndex + 1][2]
   end
   return "", "", 0
