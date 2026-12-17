@@ -1,5 +1,5 @@
 -- ziminfowdx.lua (cross-platform)
--- 2021.04.18
+-- 2026.12.17
 --[[
 Save as UTF-8 without BOM!
 
@@ -16,14 +16,15 @@ Field "Creation date" is optional, from second line of the body (if exists):
 ]]
 
 local fields = {
-"Header: Wiki-Format",
-"Header: Creation-Date",
-"Note title",
-"Creation date",
-"Note address",
-"Notebook file",
-"Notebook folder",
-"Notebook name"
+{"Header: Wiki-Format",   8},
+{"Header: Creation-Date", 8},
+{"Note title",            8},
+{"Note title (bool)",     6},
+{"Creation date",         8},
+{"Note address",          8},
+{"Notebook file",         8},
+{"Notebook folder",       8},
+{"Notebook name",         8}
 }
 local head = {}
 local body = {}
@@ -58,8 +59,8 @@ local month2 = {
 local filename = ''
 
 function ContentGetSupportedField(FieldIndex)
-  if fields[FieldIndex + 1] ~= nil then
-    return fields[FieldIndex + 1], "", 8
+  if fields[FieldIndex + 1][1] ~= nil then
+    return fields[FieldIndex + 1][1], "", fields[FieldIndex + 1][2]
   end
   return "", "", 0
 end
@@ -144,6 +145,13 @@ function ContentGetValue(FileName, FieldIndex, UnitIndex, flags)
     s = string.gsub(s, ' +=+$', '')
     return s
   elseif FieldIndex == 3 then
+    if body[1] == nil then return false end
+    if string.sub(body[1], 1, 1) ~= '=' then
+      return false
+    else
+      return true
+    end
+  elseif FieldIndex == 4 then
     if body[2] == nil then return nil end
     local dt = {}
     dt.day, s, dt.year= string.match(body[2], '^[^ ]+ [^ ]+ (%d+) ([^ ]+) (%d+)$')
@@ -153,7 +161,7 @@ function ContentGetValue(FileName, FieldIndex, UnitIndex, flags)
     if dt.month == nil then return nil end
     dt.hour, dt.min, dt.sec = 0, 0, 1
     return os.date('%Y-%m-%d', os.time(dt))
-  elseif (FieldIndex > 3) and (FieldIndex < 8) then
+  elseif (FieldIndex > 4) and (FieldIndex < 9) then
     s = SysUtils.ExtractFileDir(FileName)
     local f = s .. SysUtils.PathDelim .. 'notebook.zim'
     local c = 0
@@ -172,10 +180,10 @@ function ContentGetValue(FileName, FieldIndex, UnitIndex, flags)
       end
     end
     if f ~= nil then
-      if FieldIndex == 6 then
+      if FieldIndex == 7 then
         s = SysUtils.ExtractFileName(s)
         if s == '' then return nil else return s end
-      elseif FieldIndex == 4 then
+      elseif FieldIndex == 5 then
         s = SysUtils.ExtractFilePath(f)
         c = string.len(s)
         f = string.sub(FileName, 1, c)
@@ -183,9 +191,9 @@ function ContentGetValue(FileName, FieldIndex, UnitIndex, flags)
           s = string.sub(FileName, c + 1, -5)
           return string.gsub(s, SysUtils.PathDelim, ':')
         end
-      elseif FieldIndex == 5 then
+      elseif FieldIndex == 6 then
         return f
-      elseif FieldIndex == 7 then
+      elseif FieldIndex == 8 then
         s = ''
         local h = io.open(f, 'r')
         if h == nil then return nil end
