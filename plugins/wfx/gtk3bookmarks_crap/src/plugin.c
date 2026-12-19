@@ -87,7 +87,7 @@ gboolean FillFindData(tVFSDirData *dirdata, WIN32_FIND_DATAA *FindData)
 		gsize index = dirdata->index;
 		dirdata->index++;
 
-		char *pos = strrchr(line, ' ');
+		char *pos = strchr(line, ' ');
 
 		if (pos) 
 			*pos = '\0';
